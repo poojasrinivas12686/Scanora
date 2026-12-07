@@ -1,0 +1,179 @@
+
+/* CAMERA MODAL BACKGROUND */
+.camera-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    background: rgba(35, 29, 48, 0.65);
+    backdrop-filter: blur(7px);
+}
+
+.camera-modal.active {
+    display: flex;
+}
+
+
+/* CAMERA DIALOG */
+.camera-dialog {
+    width: 100%;
+    max-width: 650px;
+
+    padding: 28px;
+    border-radius: 22px;
+
+    background: #fffaf8;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+
+    animation: cameraAppear 0.25s ease;
+}
+
+
+/* CAMERA HEADER */
+.camera-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+.camera-header .eyebrow {
+    margin: 0 0 7px;
+    color: #9a83b8;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.camera-header h2 {
+    margin: 0;
+    color: #40364f;
+    font-size: 25px;
+}
+
+
+/* CLOSE BUTTON */
+.camera-close {
+    width: 38px;
+    height: 38px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #f5e8e5;
+    color: #65548f;
+
+    font-size: 27px;
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.camera-close:hover {
+    background: #edd4ce;
+    transform: rotate(90deg);
+}
+
+
+/* VIDEO PREVIEW */
+.camera-preview {
+    width: 100%;
+    overflow: hidden;
+
+    border-radius: 15px;
+    background: #241f2e;
+
+    aspect-ratio: 4 / 3;
+}
+
+.camera-preview video {
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+
+/* CAMERA HELP TEXT */
+.camera-help {
+    margin: 17px 0;
+    color: #766d80;
+
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+
+/* CAPTURE BUTTON */
+.capture-button {
+    display: block;
+    width: 100%;
+
+    padding: 14px 20px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: #76649e;
+    color: white;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.capture-button:hover {
+    background: #625184;
+    transform: translateY(-2px);
+}
+
+
+/* HOMEPAGE STATUS */
+.home-status {
+    min-height: 20px;
+    margin-top: 10px;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* ANIMATION */
+@keyframes cameraAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 600px) {
+    .camera-dialog {
+        padding: 18px;
+    }
+
+    .camera-header h2 {
+        font-size: 20px;
+    }
+
+    .camera-help {
+        font-size: 13px;
+    }
+}

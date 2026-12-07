@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Scanora | Every Page, Perfectly Captured.</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/camera.css') }}">
+
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+
+        <a href="#home" class="brand">
+            <svg class="logo" viewBox="0 0 64 64" fill="none"
+                 xmlns="http://www.w3.org/2000/svg">
+                <rect x="12" y="7" width="36" height="47" rx="7"
+                      fill="#E9DDFC"/>
+                <path d="M21 19H39M21 27H39M21 35H34"
+                      stroke="#7652B2" stroke-width="3"
+                      stroke-linecap="round"/>
+                <path d="M9 17V11C9 8.8 10.8 7 13 7H19"
+                      stroke="#7652B2" stroke-width="3"
+                      stroke-linecap="round"/>
+                <path d="M41 7H47C49.2 7 51 8.8 51 11V17"
+                      stroke="#7652B2" stroke-width="3"
+                      stroke-linecap="round"/>
+                <path d="M9 43V49C9 51.2 10.8 53 13 53H19"
+                      stroke="#7652B2" stroke-width="3"
+                      stroke-linecap="round"/>
+                <path d="M41 53H47C49.2 53 51 51.2 51 49V43"
+                      stroke="#7652B2" stroke-width="3"
+                      stroke-linecap="round"/>
+                <path d="M51 21L53 25L57 27L53 29L51 33L49 29L45 27L49 25L51 21Z"
+                      fill="#F19A7B"/>
+            </svg>
+
+            <span>Scanora</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#home" class="active">Home</a>
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <a href="#scanner" class="nav-cta">
+            Start Scanning <span>↗</span>
+        </a>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <div class="hero-label">
+                    <span class="label-sparkle">✦</span>
+                    YOUR SMART DOCUMENT COMPANION
+                </div>
+
+                <h1>
+                    Scan.<br>
+                    <span>Straighten.</span><br>
+                    Enhance.
+                </h1>
+
+                <p class="hero-description">
+                    Turn everyday document photos into clean,
+                    perfectly aligned digital scans. Simple,
+                    smart and beautifully clear.
+                </p>
+
+
+                <!-- UPLOAD AREA -->
+                <div class="upload-box" id="scanner">
+
+                    <input
+                        type="file"
+                        id="documentInput"
+                        accept="image/jpeg,image/png,image/webp"
+                        hidden
+                    >
+
+                    <div class="upload-actions">
+
+                        <button
+                            type="button"
+                            id="chooseFileBtn"
+                            class="browse-button"
+                        >
+                            <span class="button-icon">▧</span>
+                            Browse File
+                        </button>
+
+                        <button
+                            type="button"
+                            id="liveBtn"
+                            class="live-button"
+                        >
+                            <span class="button-icon">◎</span>
+                            Live Camera
+                        </button>
+
+                    </div>
+
+                    <p id="fileName" class="file-name">
+                        JPG, JPEG or PNG
+                    </p>
+
+                    <p id="homeStatus" class="home-status"
+                       aria-live="polite"></p>
+
+                </div>
+
+
+                <p class="hero-note">
+                    <span>✧</span>
+                    Scan smarter. Save beautifully.
+                </p>
+
+            </div>
+
+
+            <!-- DOCUMENT ILLUSTRATION -->
+            <div class="hero-visual">
+
+                <div class="illustration-circle"></div>
+
+                <span class="sparkle sparkle-one">✦</span>
+                <span class="sparkle sparkle-two">✧</span>
+                <span class="sparkle sparkle-three">✦</span>
+
+                <div class="document-illustration">
+
+                    <div class="document-paper">
+
+                        <div class="document-top">
+                            <span>DOCUMENT</span>
+                            <span class="document-dot"></span>
+                        </div>
+
+                        <div class="document-title-line"></div>
+
+                        <div class="document-line wide"></div>
+                        <div class="document-line"></div>
+                        <div class="document-line short"></div>
+
+                        <div class="document-gap"></div>
+
+                        <div class="document-line wide"></div>
+                        <div class="document-line"></div>
+                        <div class="document-line short"></div>
+
+                        <div class="document-gap"></div>
+
+                        <div class="document-line wide"></div>
+                        <div class="document-line"></div>
+
+                        <div class="document-stamp">✦</div>
+
+                    </div>
+
+                    <span class="scan-frame frame-top-left"></span>
+                    <span class="scan-frame frame-top-right"></span>
+                    <span class="scan-frame frame-bottom-left"></span>
+                    <span class="scan-frame frame-bottom-right"></span>
+
+                    <div class="scan-success">✓</div>
+
+                </div>
+
+                <div class="floating-note">
+                    <span>✧</span> Perfectly scanned!
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEATURE STRIP -->
+        <section class="feature-strip" id="features">
+
+            <div class="feature-intro">
+                <span>✦</span>
+                YOUR SCANNING<br>
+                TOOLS
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon peach-icon">↻</div>
+                <div>
+                    <h3>Rotate</h3>
+                    <p>Adjust orientation</p>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon purple-icon">⌗</div>
+                <div>
+                    <h3>Crop</h3>
+                    <p>Perfect boundaries</p>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon peach-icon">◫</div>
+                <div>
+                    <h3>Compare</h3>
+                    <p>Before and after</p>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon purple-icon">↓</div>
+                <div>
+                    <h3>Download</h3>
+                    <p>Save your scan</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT SECTION -->
+        <section class="about-section" id="about">
+
+            <div class="about-heading">
+
+                <span class="section-label">
+                    A LITTLE ABOUT US
+                </span>
+
+                <h2>
+                    Your documents,<br>
+                    <span>beautifully transformed.</span>
+                </h2>
+
+                <p>
+                    Scanora makes document scanning simple.
+                    Capture, detect, straighten and enhance your
+                    documents in one convenient place.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-brand">
+            ✦ Scanora
+        </div>
+
+        <p>Every Page, Perfectly Captured.</p>
+
+        <span>© 2026 Scanora. Made with care.</span>
+
+    </footer>
+
+
+    <!-- LIVE CAMERA MODAL -->
+    <div id="cameraModal" class="camera-modal">
+
+        <div class="camera-dialog">
+
+            <div class="camera-header">
+                <div>
+                    <h2>Capture Document</h2>
+                    <p>Position your document inside the frame.</p>
+                </div>
+
+                <button
+                    type="button"
+                    id="closeCameraBtn"
+                    class="camera-close"
+                    aria-label="Close camera"
+                >
+                    ×
+                </button>
+            </div>
+
+            <div class="camera-preview">
+                <video
+                    id="cameraVideo"
+                    autoplay
+                    playsinline
+                ></video>
+            </div>
+
+            <p class="camera-help">
+                Keep your document clear and properly aligned.
+            </p>
+
+            <button
+                type="button"
+                id="captureBtn"
+                class="capture-button"
+            >
+                Capture Document
+            </button>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scanora | Editing Workspace</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/workspace.css') }}">
+</head>
+
+<body data-filename="{{ filename }}">
+
+<header class="workspace-header">
+    <a href="/" class="brand">
+        <span class="brand-icon">✧</span>
+        <span>Scanora</span>
+    </a>
+    <a href="/" class="back-home">← Back to Home</a>
+</header>
+
+<main class="workspace-container">
+
+    <section class="workspace-heading">
+        <h1>Your Editing Workspace</h1>
+        <p>Scan, dewarp curved pages, pick from 5 document shades, and download.</p>
+    </section>
+
+    <section class="preview-section" id="previewSection">
+
+        <div class="preview-card" id="originalCard">
+            <h2>Original Image</h2>
+            <div class="image-preview">
+                <img
+                    id="originalImage"
+                    src="{{ url_for('uploaded_file', filename=filename) }}"
+                    alt="Original document"
+                >
+            </div>
+        </div>
+
+        <div class="preview-card" id="processedCard">
+            <h2>Processed Image</h2>
+            <div class="image-preview" id="processedPreview">
+                <img id="processedImage" src="" alt="Processed document" hidden>
+                <p id="previewPlaceholder">
+                    Your edited document will appear here.
+                </p>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="compare-controls">
+        <div class="preview-action-row">
+            <button id="compareBtn" class="tool-button" disabled>
+                ⇄ Compare Original & Processed
+            </button>
+            <button id="undoBtn" class="tool-button secondary-button" disabled>
+                ↶ Undo
+            </button>
+            <button id="resetBtn" class="tool-button secondary-button" disabled>
+                ↺ Reset to Original
+            </button>
+        </div>
+        <p id="compareMessage">Process your image to enable comparison.</p>
+    </section>
+
+    <p id="workspaceStatus" class="workspace-status">
+        Your image is ready for editing.
+    </p>
+
+    <!-- DOCUMENT TOOLS -->
+
+    <section class="tools-section">
+        <h2>Document Tools</h2>
+
+        <div class="tools-grid">
+
+            <div class="tool-card">
+                <h3>Automatic Scan</h3>
+                <p>Detect boundaries, straighten perspective, and dewarp automatically.</p>
+                <button id="scanBtn" class="tool-button">Scan & Straighten</button>
+            </div>
+
+            <div class="tool-card">
+                <h3>Dewarp Page</h3>
+                <p>Flatten curved book pages, arched text lines, and tilted skew.</p>
+                <button id="dewarpBtn" class="tool-button">Dewarp Page</button>
+            </div>
+
+            <div class="tool-card">
+                <h3>Preprocess</h3>
+                <p>Reduce noise and balance uneven shadows before scanning.</p>
+                <button id="preprocessBtn" class="tool-button">Preprocess Image</button>
+            </div>
+
+            <div class="tool-card">
+                <h3>Rotate</h3>
+                <p>Turn your document 90° in either direction.</p>
+                <div class="rotate-buttons">
+                    <button id="rotateLeftBtn" class="tool-button secondary-button">↶ Rotate Left</button>
+                    <button id="rotateRightBtn" class="tool-button secondary-button">↷ Rotate Right</button>
+                </div>
+            </div>
+
+            <div class="tool-card crop-card">
+                <h3>Manual Crop</h3>
+                <p>Select the exact region of the page you want to keep.</p>
+                <button id="startCropBtn" class="tool-button">Select Crop Area</button>
+                <button id="applyCropBtn" class="tool-button crop-apply-button" disabled>Apply Crop</button>
+                <button id="cancelCropBtn" class="tool-button secondary-button" hidden>Cancel Crop</button>
+            </div>
+
+            <div class="tool-card corner-card">
+                <h3>Corner Detection</h3>
+                <p>Detect and drag the 4 document corners for custom scanning.</p>
+                <button id="detectDocumentBtn" class="tool-button">Detect Corners</button>
+                <button id="applyCornersBtn" class="tool-button crop-apply-button" hidden>Scan Selected Corners</button>
+                <button id="cancelCornersBtn" class="tool-button secondary-button" hidden>Cancel</button>
+            </div>
+
+            <div class="tool-card">
+                <h3>Edge Detection</h3>
+                <p>Preview the detected page edges and contours.</p>
+                <button id="detectEdgesBtn" class="tool-button secondary-button">Preview Edges</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 5 SHADES OF DOCUMENT OPTIONS -->
+
+    <section class="settings-section">
+        <h2>Document Shades (5 Shade Options)</h2>
+
+        <div class="shades-panel">
+            <div class="shades-header">
+                <p>Choose one of the 5 scan shades below, or keep the original look.</p>
+                <button type="button" id="resetShadeBtn" class="shade-reset-btn active" data-shade="original">
+                    Original (No Shade)
+                </button>
+            </div>
+
+            <div class="shades-grid" id="shadesGrid">
+
+                <button type="button" class="shade-card" data-shade="magic_color">
+                    <span class="shade-swatch swatch-magic"></span>
+                    <span class="shade-badge">Shade 1</span>
+                    <strong>Magic Color</strong>
+                    <small>Bright white paper, shadows removed, vivid ink &amp; colors.</small>
+                </button>
+
+                <button type="button" class="shade-card" data-shade="grayscale">
+                    <span class="shade-swatch swatch-gray"></span>
+                    <span class="shade-badge">Shade 2</span>
+                    <strong>Crisp Grayscale</strong>
+                    <small>Clean shadow-free monochrome shade with sharp text.</small>
+                </button>
+
+                <button type="button" class="shade-card" data-shade="black_white">
+                    <span class="shade-swatch swatch-bw"></span>
+                    <span class="shade-badge">Shade 3</span>
+                    <strong>Pure Black &amp; White</strong>
+                    <small>High-clarity adaptive B&amp;W scan for crisp printing.</small>
+                </button>
+
+                <button type="button" class="shade-card" data-shade="sepia">
+                    <span class="shade-swatch swatch-sepia"></span>
+                    <span class="shade-badge">Shade 4</span>
+                    <strong>Warm Sepia</strong>
+                    <small>Archival warm cream paper tone, gentle on the eyes.</small>
+                </button>
+
+                <button type="button" class="shade-card" data-shade="cool_contrast">
+                    <span class="shade-swatch swatch-cool"></span>
+                    <span class="shade-badge">Shade 5</span>
+                    <strong>Cool High-Contrast</strong>
+                    <small>Cool daylight tint with bold sharpened ink for faint text.</small>
+                </button>
+
+            </div>
+
+            <div class="shade-intensity-bar">
+                <span class="intensity-label">Shade Depth:</span>
+                <div class="intensity-pills" id="intensityPills">
+                    <button type="button" class="intensity-pill" data-intensity="1">1 · Softest</button>
+                    <button type="button" class="intensity-pill" data-intensity="2">2 · Light</button>
+                    <button type="button" class="intensity-pill active" data-intensity="3">3 · Balanced</button>
+                    <button type="button" class="intensity-pill" data-intensity="4">4 · Deep</button>
+                    <button type="button" class="intensity-pill" data-intensity="5">5 · Boldest</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BRIGHTNESS AND CONTRAST -->
+
+    <section class="settings-section">
+        <h2>Brightness &amp; Contrast</h2>
+
+        <div class="settings-card">
+            <label for="brightness">
+                Brightness: <span id="brightnessValue">0</span>
+            </label>
+
+            <input type="range" id="brightness" min="-100" max="100" value="0">
+
+            <label for="contrast">
+                Contrast: <span id="contrastValue">1.0</span>
+            </label>
+
+            <input type="range" id="contrast" min="0.5" max="2" step="0.1" value="1">
+
+            <button id="applyEnhanceBtn" class="tool-button">Apply Enhancement</button>
+        </div>
+    </section>
+
+    <!-- FINAL DOWNLOAD -->
+
+    <section class="download-section">
+        <div class="download-icon">↓</div>
+        <h2>Your Document Is Ready?</h2>
+        <p>Download the latest processed version of your document.</p>
+
+        <button id="downloadBtn" class="download-button" disabled>
+            Download Final Scan
+        </button>
+
+        <p id="downloadMessage" class="download-message">
+            Process your image before downloading.
+        </p>
+    </section>
+
+</main>
+
+<footer class="workspace-footer">
+    <p>Scanora — Every Page, Perfectly Captured.</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/workspace.js') }}" defer></script>
+
+</body>
+</html>
